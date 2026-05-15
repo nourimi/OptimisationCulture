@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Recommandation de Culture Premium</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AgroSmart AI</h1>
+            <p class="subtitle">Optimisation des cultures par Intelligence Artificielle</p>
+        </header>
+
+        <div class="dashboard">
+            <section class="input-section">
+                <div class="form-group">
+                    <label for="city"><i class="fas fa-map-marker-alt"></i> Ville / Région</label>
+                    <input type="text" id="city" placeholder="Ex: Casablanca, N'Djaména..." value="Casablanca">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label for="n">Azote (N)</label>
+                        <input type="number" id="n" placeholder="0-140">
+                    </div>
+                    <div class="form-group">
+                        <label for="p">Phosphore (P)</label>
+                        <input type="number" id="p" placeholder="0-145">
+                    </div>
+                    <div class="form-group">
+                        <label for="k">Potassium (K)</label>
+                        <input type="number" id="k" placeholder="0-205">
+                    </div>
+                    <div class="form-group">
+                        <label for="ph">pH du sol</label>
+                        <input type="number" step="0.1" id="ph" placeholder="3.5-10">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button id="voiceBtn" class="btn-secondary voice-btn">
+                        <i class="fas fa-microphone"></i> Parler
+                    </button>
+                    <button id="predictBtn" class="btn-primary">
+                        <span>Analyser</span>
+                        <div class="loader" id="predictLoader"></div>
+                    </button>
+                </div>
+            </section>
+
+            <section class="result-section">
+                <div class="result-card" id="resultCard">
+                    <p class="recommendation-label">Culture Recommandée</p>
+                    <div id="predictionResult" class="recommendation-value">---</div>
+                    
+                    <div class="weather-info" id="weatherInfo">
+                        <div class="weather-item">
+                            Température
+                            <span id="resTemp">-- °C</span>
+                        </div>
+                        <div class="weather-item">
+                            Humidité
+                            <span id="resHum">-- %</span>
+                        </div>
+                        <div class="weather-item">
+                            Pluie
+                            <span id="resRain">-- mm</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatWidget" class="chat-widget">
+        <div id="chatHeader" class="chat-header">
+            <span><i class="fas fa-robot"></i> Assistant Fella7i</span>
+            <button id="closeChat"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chatBody" class="chat-body">
+            <div class="bot-msg">Salam! Sewwelni 3la chi 7aja f l-fella7a.</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Kteb chi 7aja...">
+            <button id="voiceChatBtn" class="voice-chat-btn"><i class="fas fa-microphone"></i></button>
+            <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button id="openChat" class="open-chat-btn"><i class="fas fa-comments"></i></button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
